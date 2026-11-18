@@ -1,18 +1,19 @@
 ---
 name: disk-cleanup
-description: Regain disk space by finding and removing git worktrees that are safe to delete, mainly under ~/tmp/projects. Use when the user asks to clean up, free disk space, or prune old worktrees.
+description: Regain disk space by finding and removing git worktrees that are safe to delete, under ~/projects and ~/tmp/projects. Use when the user asks to clean up, free disk space, or prune old worktrees.
 ---
 
 # Disk cleanup
 
-Git worktrees created with `git wta` accumulate in `~/tmp/projects` as
+Git worktrees created with `git wta` accumulate in `~/projects` as
 `<repo>-<branch>` siblings of the main checkout and can take several GB each.
+Older worktrees may still be in `~/tmp/projects`; `wt-clean` scans both.
 
 ## Workflow
 
 1. Report current free space: `df -h ~`.
 2. Run a dry run (it fetches every main repo and runs `du`, so it can take a few minutes):
-   `~/bin/wt-clean --dry-run` (optionally pass another root directory, or `--no-fetch` to skip fetching).
+   `~/bin/wt-clean --dry-run` (optionally pass other root directories, or `--no-fetch` to skip fetching).
    By default, worktrees committed to or created in the last 3 days are not counted as safe.
 3. Summarise the table for the user, grouped by status:
    - `pushed` / `merged`: safe; every commit is on the remote or in a merged PR.

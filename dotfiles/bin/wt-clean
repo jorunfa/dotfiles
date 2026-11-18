@@ -2,11 +2,12 @@
 #
 # Find git worktrees that are safe to delete and offer to remove them.
 #
-#   wt-clean [options] [root]   scan worktrees directly under root (default ~/tmp/projects)
+#   wt-clean [options] [root...]   scan worktrees directly under each root
+#                                  (default ~/projects and ~/tmp/projects)
 #
 #   -n, --dry-run   only list worktrees, do not offer to remove them
 #   -y, --yes       remove safe worktrees without asking
-#   --only PATH     only consider this worktree instead of scanning root (repeatable)
+#   --only PATH     only consider this worktree instead of scanning roots (repeatable)
 #   --min-age DAYS  only consider worktrees safe whose last commit and creation are
 #                   both older than DAYS (default 3)
 #   --no-fetch      skip "git fetch --prune" of the main repositories
@@ -25,10 +26,10 @@
 set -euo pipefail
 
 usage() {
-    sed -n '3,23p' "$0" | cut -c 3-
+    sed -n '3,24p' "$0" | cut -c 3-
 }
 
-root="$HOME/tmp/projects"
+roots=()
 remove=true
 min_age=3
 yes=false
@@ -48,7 +49,7 @@ while [ $# -gt 0 ]; do
         --no-fetch) fetch=false ;;
         -h|--help) usage; exit 0 ;;
         -*) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
-        *) root="$1" ;;
+        *) roots+=("$1") ;;
     esac
     shift
 done
@@ -63,10 +64,17 @@ if [ ${#only[@]} -gt 0 ]; then
         fi
     done
 else
-    root="${root%/}"
-    [ -d "$root" ] || { echo "Not a directory: $root" >&2; exit 2; }
-    for wt in "$root"/*/; do
-        [ -f "$wt.git" ] && targets+=("${wt%/}")
+    if [ ${#roots[@]} -eq 0 ]; then
+        for root in "$HOME/projects" "$HOME/tmp/projects"; do
+            [ -d "$root" ] && roots+=("$root")
+        done
+    fi
+    for root in "${roots[@]}"; do
+        root="${root%/}"
+        [ -d "$root" ] || { echo "Not a directory: $root" >&2; exit 2; }
+        for wt in "$root"/*/; do
+            [ -f "$wt.git" ] && targets+=("${wt%/}")
+        done
     done
 fi
 
@@ -118,7 +126,7 @@ for wt in ${targets[@]+"${targets[@]}"}; do
     branch=$(git -C "$wt" symbolic-ref --quiet --short HEAD 2>/dev/null || echo '(detached)')
     age=$(git -C "$wt" log -1 --format=%cr 2>/dev/null || echo '?')
     committed=$(git -C "$wt" log -1 --format=%ct 2>/dev/null || echo 0)
-    created=$(stat -f %B "$wt/.git" 2>/dev/null || stat -c %W "$wt/.git" 2>/dev/null || echo 0)
+    created=$(stat -c %W "$wt/.git" 2>/dev/null || stat -f %B "$wt/.git" 2>/dev/null || echo 0)
     kb=$(du -sk "$wt" 2>/dev/null | cut -f1)
 
     if git -C "$main_dir" worktree list --porcelain | grep -A5 -Fx "worktree $wt" | grep -q '^locked'; then
