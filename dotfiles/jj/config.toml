@@ -35,3 +35,6 @@ jj commit -m "$msg" $edit "${paths[@]}"
 # cai, tug and push in one go. Takes the same arguments as cai
 ship = ["util", "exec", "--", "bash", "-c", 'jj cai "$@" && jj tug && jj push', ""]
 
+[ui]
+default-command = "log"
+
