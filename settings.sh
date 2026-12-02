@@ -21,8 +21,8 @@ OPTIONAL_BREW_PACKAGES="wget gpg curl rsync ack awscli git fx jq yq direnv kuber
 # --------------------------------------------------------------
 
 # BREW (ESSENTIAL)
-# config.fish expects mise, starship and fzf to be installed
-ESSENTIAL_BREW_PACKAGES="coreutils diff-so-fancy fish mise starship fzf node python pyenv vim bat ripgrep fd lsd sd gh jj dust duf dnsmasq"
+# config.fish expects mise, starship and fzf to be installed, and the starship config expects jj-starship
+ESSENTIAL_BREW_PACKAGES="coreutils diff-so-fancy fish mise starship dmmulroy/tap/jj-starship fzf node python pyenv vim bat ripgrep fd lsd sd gh jj dust duf dnsmasq"
 
 # FISH (installed with fisher)
 FISHERMAN_PACKAGES="jethrokuan/z evanlucas/fish-kubectl-completions"

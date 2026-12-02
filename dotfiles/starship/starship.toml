@@ -1,0 +1,39 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+command_timeout = 150
+
+[golang]
+disabled = true
+
+[nodejs]
+disabled = true
+
+[java]
+disabled = true
+
+[gradle]
+disabled = true
+
+[buf]
+disabled = true
+
+[docker_context]
+disabled = true
+
+[kubernetes]
+disabled = true
+
+[custom.jj]
+when = "jj-starship detect"
+command = "jj-starship"
+shell = ["sh"]
+format = "$output "
+
+[git_branch]
+disabled = true
+
+[git_status]
+disabled = true
+
+[package]
+disabled = true

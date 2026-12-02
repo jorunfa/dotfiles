@@ -55,6 +55,8 @@ Lots of things! The following things will happen in chronological order:
   * Symlink the [Ghostty config](dotfiles/ghostty/config.ghostty) (Snazzy theme in dark mode, Catppuccin Latte in light mode)
 * **lsd**
   * Symlink the [lsd config](dotfiles/lsd) (a prettier `ls`)
+* **starship**
+  * Symlink the [starship config](dotfiles/starship/starship.toml) to `~/.config/starship.toml` (uses [jj-starship](https://github.com/dmmulroy/jj-starship), installed as an essential brew package)
 * **[?] Install global NPM packages** (skipped if `NPM_PACKAGES` is empty)
 * **[?] Augment**
   * Symlink personal [Augment](https://www.augmentcode.com/) agent [rules and skills](dotfiles/augment)

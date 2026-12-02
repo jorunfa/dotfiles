@@ -75,6 +75,7 @@ ask_for_sudo
 ./setup/jj.sh
 ./setup/ghostty.sh
 ./setup/lsd.sh
+./setup/starship.sh
 ./setup/node.sh
 ./setup/augment.sh
 macos_tweaks
